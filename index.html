@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>САНОМЕД - Сеть клиник | Современная медицина</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #1a5490;
+            --dark-blue: #0d2f5c;
+            --accent-red: #c41e3a;
+            --light-red: #e63946;
+            --gradient-main: linear-gradient(135deg, #1a5490 0%, #c41e3a 100%);
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --text-dark: #1a1a2e;
+            --text-gray: #6c757d;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            background: var(--white);
+        }
+
+        /* ========== INTRO ANIMATION ========== */
+        #intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .intro-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, #f8f9fa 0%, #ffffff 100%);
+        }
+
+        .intro-gradient-circle {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #1a5490, #c41e3a, #1a5490);
+            animation: rotateGradient 8s linear infinite;
+            opacity: 0.1;
+        }
+
+        @keyframes rotateGradient {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .intro-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: floatParticle 5s ease-in-out infinite;
+        }
+
+        .particle.blue { background: var(--primary-blue); }
+        .particle.red { background: var(--accent-red); }
+
+        @keyframes floatParticle {
+            0%, 100% { opacity: 0; transform: translateY(0) scale(0); }
+            50% { opacity: 0.6; transform: translateY(-150px) scale(1); }
+        }
+
+        .intro-logo-container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .intro-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.8rem;
+            font-weight: 900;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 12px;
+            opacity: 0;
+            transform: scale(0.3);
+            animation: logoReveal 1.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.5s forwards;
+            position: relative;
+        }
+
+        @keyframes logoReveal {
+            0% { opacity: 0; transform: scale(0.3); letter-spacing: 50px; }
+            100% { opacity: 1; transform: scale(1); letter-spacing: 12px; }
+        }
+
+        .intro-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 300;
+            color: var(--text-gray);
+            letter-spacing: 8px;
+            margin-top: 20px;
+            opacity: 0;
+            animation: subtitleReveal 1.2s ease-out 1.5s forwards;
+            text-transform: uppercase;
+        }
+
+        @keyframes subtitleReveal {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .intro-line {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--gradient-main);
+            animation: lineExpand 1.2s ease-out 2s forwards;
+        }
+
+        @keyframes lineExpand {
+            0% { width: 0; }
+            100% { width: 200px; }
+        }
+
+        .intro-tagline {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: var(--text-gray);
+            margin-top: 40px;
+            opacity: 0;
+            animation: taglineReveal 1s ease-out 2.5s forwards;
+            letter-spacing: 2px;
+        }
+
+        @keyframes taglineReveal {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .intro-loader {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 250px;
+            height: 3px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .intro-loader-bar {
+            width: 0;
+            height: 100%;
+            background: var(--gradient-main);
+            animation: loaderFill 4s ease-out 0.5s forwards;
+            border-radius: 3px;
+        }
+
+        @keyframes loaderFill {
+            0% { width: 0; }
+            100% { width: 100%; }
+        }
+
+        .intro-cross {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            opacity: 0;
+            animation: crossPulse 2s ease-in-out 1s infinite;
+        }
+
+        .intro-cross::before,
+        .intro-cross::after {
+            content: '';
+            position: absolute;
+            background: var(--gradient-main);
+            border-radius: 5px;
+        }
+
+        .intro-cross::before {
+            width: 20px;
+            height: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .intro-cross::after {
+            width: 100%;
+            height: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        @keyframes crossPulse {
+            0%, 100% { opacity: 0.1; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.3; transform: translate(-50%, -50%) scale(1.2); }
+        }
+
+        /* ========== MAIN SITE ========== */
+        #main-site {
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        #main-site.visible {
+            opacity: 1;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .nav-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 25px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .nav-header.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 15px 50px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 4px;
+            text-decoration: none;
+        }
+
+        .burger-menu {
+            width: 40px;
+            height: 30px;
+            cursor: pointer;
+            position: relative;
+            z-index: 1001;
+        }
+
+        .burger-menu span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background: var(--dark-blue);
+            margin-bottom: 7px;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .burger-menu.active span:nth-child(1) {
+            transform: rotate(45deg) translate(7px, 7px);
+        }
+
+        .burger-menu.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger-menu.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* ========== SIDE MENU ========== */
+        .side-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 550px;
+            height: 100%;
+            background: var(--white);
+            z-index: 999;
+            transition: right 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+            padding: 120px 60px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: -10px 0 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .side-menu.open {
+            right: 0;
+        }
+
+        .side-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .side-menu-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .menu-items {
+            list-style: none;
+        }
+
+        .menu-items li {
+            margin-bottom: 35px;
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.4s ease;
+        }
+
+        .side-menu.open .menu-items li {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .side-menu.open .menu-items li:nth-child(1) { transition-delay: 0.2s; }
+        .side-menu.open .menu-items li:nth-child(2) { transition-delay: 0.3s; }
+        .side-menu.open .menu-items li:nth-child(3) { transition-delay: 0.4s; }
+        .side-menu.open .menu-items li:nth-child(4) { transition-delay: 0.5s; }
+
+        .menu-items a {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-blue);
+            text-decoration: none;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            position: relative;
+            display: inline-block;
+        }
+
+        .menu-items a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-main);
+            transition: width 0.3s ease;
+        }
+
+        .menu-items a:hover::after {
+            width: 100%;
+        }
+
+        .menu-items a:hover {
+            color: var(--accent-red);
+        }
+
+        .menu-bottom {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .lang-btn {
+            padding: 10px 25px;
+            border: 2px solid var(--primary-blue);
+            background: transparent;
+            color: var(--primary-blue);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        .lang-btn.active {
+            background: var(--gradient-main);
+            border-color: transparent;
+            color: var(--white);
+        }
+
+        .lang-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .menu-social {
+            display: flex;
+            gap: 20px;
+        }
+
+        .menu-social a {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .menu-social a:hover {
+            background: var(--gradient-main);
+            border-color: transparent;
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--light-gray);
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1920') center/cover no-repeat;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(13, 47, 92, 0.85) 0%, rgba(26, 84, 144, 0.7) 50%, rgba(196, 30, 58, 0.6) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 6rem;
+            font-weight: 900;
+            color: var(--white);
+            letter-spacing: 20px;
+            margin-bottom: 20px;
+            text-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: heroTitleIn 1.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes heroTitleIn {
+            0% { opacity: 0; transform: translateY(80px); letter-spacing: 60px; }
+            100% { opacity: 1; transform: translateY(0); letter-spacing: 20px; }
+        }
+
+        .hero-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.95);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+            animation: heroSubIn 1.5s ease-out 0.5s both;
+        }
+
+        @keyframes heroSubIn {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-cta {
+            display: inline-block;
+            padding: 18px 50px;
+            background: var(--white);
+            color: var(--dark-blue);
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            animation: heroBtnIn 1.5s ease-out 0.8s both;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            background: var(--gradient-main);
+            color: var(--white);
+        }
+
+        @keyframes heroBtnIn {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            animation: scrollBounce 2s ease-in-out infinite;
+        }
+
+        .hero-scroll svg {
+            width: 35px;
+            height: 35px;
+            stroke: rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes scrollBounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(15px); }
+        }
+
+        /* ========== SECTIONS COMMON ========== */
+        section {
+            padding: 100px 50px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-red);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--dark-blue);
+            margin-bottom: 22px;
+        }
+
+        .section-line {
+            width: 90px;
+            height: 4px;
+            background: var(--gradient-main);
+            margin: 0 auto;
+            border-radius: 4px;
+        }
+
+        /* ========== SERVICES ========== */
+        .services {
+            background: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            border: 2px solid transparent;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-main);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 70px rgba(26, 84, 144, 0.2);
+            border-color: rgba(26, 84, 144, 0.1);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 25px;
+            background: var(--gradient-main);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .service-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark-blue);
+            margin-bottom: 18px;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+
+        /* ========== ABOUT ========== */
+        .about {
+            background: var(--light-gray);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 550px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--primary-blue);
+            border-radius: 25px;
+            z-index: -1;
+        }
+
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            color: var(--dark-blue);
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+
+        .about-text p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text-gray);
+            margin-bottom: 22px;
+        }
+
+        .about-features {
+            margin-top: 35px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 18px;
+            padding: 18px;
+            background: var(--white);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--gradient-main);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .feature-text {
+            font-weight: 600;
+            color: var(--dark-blue);
+            font-size: 0.95rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 45px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 25px 18px;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ========== REVIEWS ========== */
+        .reviews {
+            background: var(--dark-blue);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reviews::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(196, 30, 58, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .reviews .section-title {
+            color: var(--white);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .review-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .review-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-10px);
+        }
+
+        .review-stars {
+            color: #ffd700;
+            font-size: 1.2rem;
+            margin-bottom: 18px;
+        }
+
+        .review-text {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 22px;
+            font-style: italic;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .review-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: var(--gradient-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .review-name {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .review-date {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 4px;
+        }
+
+        /* ========== BOOKING ========== */
+        .booking {
+            background: var(--light-gray);
+        }
+
+        .booking-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .booking-services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .booking-service-btn {
+            padding: 25px 18px;
+            background: var(--white);
+            border: 3px solid transparent;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .booking-service-btn:hover,
+        .booking-service-btn.selected {
+            border-color: var(--primary-blue);
+            background: rgba(26, 84, 144, 0.05);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(26, 84, 144, 0.15);
+        }
+
+        .booking-service-btn .svc-icon {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+        }
+
+        .booking-service-btn .svc-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--dark-blue);
+        }
+
+        .booking-form {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 45px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--dark-blue);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 16px 22px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 4px rgba(26, 84, 144, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            background: var(--gradient-main);
+            color: var(--white);
+            border: none;
+            border-radius: 15px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 40px rgba(26, 84, 144, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(26, 84, 144, 0.4);
+        }
+
+        /* ========== CONTACTS ========== */
+        .contacts {
+            background: var(--white);
+        }
+
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            text-align: center;
+            padding: 45px 30px;
+            background: var(--light-gray);
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-blue);
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 22px;
+            background: var(--gradient-main);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--white);
+        }
+
+        .contact-card h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--dark-blue);
+            margin-bottom: 12px;
+        }
+
+        .contact-card p {
+            font-size: 0.95rem;
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+
+        .contact-card a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .contact-card a:hover {
+            color: var(--accent-red);
+        }
+
+        /* ========== FLOATING BUTTONS ========== */
+        .floating-buttons {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .float-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.6rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .float-btn.whatsapp {
+            background: #25d366;
+        }
+
+        .float-btn.telegram {
+            background: #0088cc;
+        }
+
+        .float-btn:hover {
+            transform: scale(1.15) translateY(-5px);
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--dark-blue);
+            padding: 35px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .footer-brand-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--gradient-main);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .footer-brand-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 1px;
+        }
+
+        .footer-brand-text a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .footer-brand-text a:hover {
+            color: var(--accent-red);
+        }
+
+        .footer-copy {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* ========== SUCCESS MODAL ========== */
+        .success-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-modal.show {
+            display: flex;
+        }
+
+        .success-content {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 50px;
+            text-align: center;
+            max-width: 480px;
+            animation: modalIn 0.5s ease;
+        }
+
+        @keyframes modalIn {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .success-icon {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 25px;
+            background: var(--gradient-main);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--white);
+        }
+
+        .success-content h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.7rem;
+            color: var(--dark-blue);
+            margin-bottom: 18px;
+        }
+
+        .success-content p {
+            color: var(--text-gray);
+            line-height: 1.7;
+            margin-bottom: 28px;
+            font-size: 0.95rem;
+        }
+
+        .success-close {
+            padding: 14px 45px;
+            background: var(--gradient-main);
+            color: var(--white);
+            border: none;
+            border-radius: 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+        }
+
+        .success-close:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(26, 84, 144, 0.4);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3.2rem;
+                letter-spacing: 10px;
+            }
+
+            .hero-subtitle {
+                font-size: 0.9rem;
+                letter-spacing: 3px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image img {
+                height: 380px;
+            }
+
+            .side-menu {
+                max-width: 100%;
+                padding: 100px 30px 40px;
+            }
+
+            .menu-items a {
+                font-size: 1.5rem;
+            }
+
+            section {
+                padding: 70px 25px;
+            }
+
+            .intro-logo {
+                font-size: 2.5rem;
+                letter-spacing: 6px;
+            }
+
+            .footer {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .booking-form {
+                padding: 30px;
+            }
+        }
+
+        /* ========== ANIMATIONS ON SCROLL ========== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- INTRO ANIMATION -->
+    <div id="intro-overlay">
+        <div class="intro-bg"></div>
+        <div class="intro-gradient-circle"></div>
+        <div class="intro-particles" id="particles"></div>
+        <div class="intro-cross"></div>
+        
+        <div class="intro-logo-container">
+            <div style="position: relative; display: inline-block;">
+                <div class="intro-logo">САНОМЕД</div>
+                <div class="intro-line"></div>
+            </div>
+            <div class="intro-subtitle">Medical Center</div>
+            <div class="intro-tagline">Современные технологии диагностики и лечения</div>
+        </div>
+
+        <div class="intro-loader">
+            <div class="intro-loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- MAIN SITE -->
+    <div id="main-site">
+        <!-- NAVIGATION -->
+        <nav class="nav-header" id="navHeader">
+            <a href="#" class="nav-logo">САНОМЕД</a>
+            <div class="burger-menu" id="burgerMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+
+        <!-- SIDE MENU -->
+        <div class="side-menu-overlay" id="menuOverlay"></div>
+        <div class="side-menu" id="sideMenu">
+            <ul class="menu-items">
+                <li><a href="#services" data-lang-ru="Услуги" data-lang-en="Services" data-lang-tj="Хизматрасонӣ">Услуги</a></li>
+                <li><a href="#reviews" data-lang-ru="Отзывы" data-lang-en="Reviews" data-lang-tj="Баррасиҳо">Отзывы</a></li>
+                <li><a href="#contacts" data-lang-ru="Контакты" data-lang-en="Contacts" data-lang-tj="Тамос">Контакты</a></li>
+                <li><a href="#about" data-lang-ru="О нас" data-lang-en="About Us" data-lang-tj="Дар бораи мо">О нас</a></li>
+            </ul>
+            <div class="menu-bottom">
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="ru">RU</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="tj">TJ</button>
+                </div>
+                <div class="menu-social">
+                    <a href="https://wa.me/992900000000" target="_blank" title="WhatsApp">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    </a>
+                    <a href="https://t.me/sanomedclinics" target="_blank" title="Telegram">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">САНОМЕД</h1>
+                <p class="hero-subtitle" data-lang-ru="Сеть клиник современной медицины" data-lang-en="Network of Modern Medicine Clinics" data-lang-tj="Шабакаи клиникаҳои тибби муосир">Сеть клиник современной медицины</p>
+                <a href="#booking" class="hero-cta" data-lang-ru="Записаться на приём" data-lang-en="Book Appointment" data-lang-tj="Сабти ном">Записаться на приём</a>
+            </div>
+            <div class="hero-scroll">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+                    <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="services" id="services">
+            <div class="section-header fade-in">
+                <div class="section-label" data-lang-ru="Наши услуги" data-lang-en="Our Services" data-lang-tj="Хизматрасониҳои мо">Наши услуги</div>
+                <h2 class="section-title" data-lang-ru="Медицинские направления" data-lang-en="Medical Specialties" data-lang-tj="Самтҳои тиббӣ">Медицинские направления</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon"></div>
+                    <h3 data-lang-ru="Микрохирургия" data-lang-en="Microsurgery" data-lang-tj="Микроҷарроҳӣ">Микрохирургия</h3>
+                    <p data-lang-ru="Ювелирная точность современных технологий. Устранение контрактур, флебэктомия, лифтинг и пластика различной сложности." data-lang-en="Jewelry precision of modern technologies. Elimination of contractures, phlebectomy, lifting and plastic surgery of varying complexity." data-lang-tj="Дақиқии заргарии технологияҳои муосир. Бартараф кардани контрактурҳо, флебэктомия, лифтинг ва пластика.">Ювелирная точность современных технологий. Устранение контрактур, флебэктомия, лифтинг и пластика различной сложности.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon"></div>
+                    <h3 data-lang-ru="Урология" data-lang-en="Urology" data-lang-tj="Урология">Урология</h3>
+                    <p data-lang-ru="Диагностика и лечение заболеваний мочеполовой системы. Современное оборудование и высококвалифицированные специалисты." data-lang-en="Diagnosis and treatment of urogenital diseases. Modern equipment and highly qualified specialists." data-lang-tj="Ташхис ва табобати бемориҳои урологӣ. Таҷҳизоти муосир ва мутахассисони баландихтисос.">Диагностика и лечение заболеваний мочеполовой системы. Современное оборудование и высококвалифицированные специалисты.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">⚕️</div>
+                    <h3 data-lang-ru="Эндокринология" data-lang-en="Endocrinology" data-lang-tj="Эндокринология">Эндокринология</h3>
+                    <p data-lang-ru="Контроль гормонов, диагностика и лечение эндокринных заболеваний. Индивидуальный подход к каждому пациенту." data-lang-en="Hormone control, diagnosis and treatment of endocrine diseases. Individual approach to each patient." data-lang-tj="Назорати гормонҳо, ташхис ва табобати бемориҳои эндокринӣ. Муносибати инфиродӣ ба ҳар бемор.">Контроль гормонов, диагностика и лечение эндокринных заболеваний. Индивидуальный подход к каждому пациенту.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon"></div>
+                    <h3 data-lang-ru="УЗИ Диагностика" data-lang-en="Ultrasound Diagnostics" data-lang-tj="Ташхиси УЗИ">УЗИ Диагностика</h3>
+                    <p data-lang-ru="Современное ультразвуковое оборудование для точной диагностики. Не откладывайте обследование - выявите проблему вовремя." data-lang-en="Modern ultrasound equipment for accurate diagnostics. Don't delay examination - detect the problem in time." data-lang-tj="Таҷҳизоти муосири ултрасадоӣ барои ташхиси дақиқ. Муоинаро ба таъхир наандозед - мушкилиро саривақт муайян кунед.">Современное ультразвуковое оборудование для точной диагностики. Не откладывайте обследование - выявите проблему вовремя.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon"></div>
+                    <h3 data-lang-ru="Терапия" data-lang-en="Therapy" data-lang-tj="Терапия">Терапия</h3>
+                    <p data-lang-ru="Комплексное лечение внутренних заболеваний. Профилактика и реабилитация под руководством опытных врачей." data-lang-en="Comprehensive treatment of internal diseases. Prevention and rehabilitation under the guidance of experienced doctors." data-lang-tj="Табобати комплексии бемориҳои дохилӣ. Пешгирӣ ва реабилитатсия зери роҳбарии таҷрибадорон.">Комплексное лечение внутренних заболеваний. Профилактика и реабилитация под руководством опытных врачей.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon"></div>
+                    <h3 data-lang-ru="Лаборатория" data-lang-en="Laboratory" data-lang-tj="Лаборатория">Лаборатория</h3>
+                    <p data-lang-ru="Современная лабораторная диагностика. Быстрые и точные результаты анализов с использованием передовых технологий." data-lang-en="Modern laboratory diagnostics. Fast and accurate test results using advanced technologies." data-lang-tj="Ташхиси лаборатории муосир. Натиҷаҳои тез ва дақиқи таҳлилҳо бо истифодаи технологияҳои пешрафта.">Современная лабораторная диагностика. Быстрые и точные результаты анализов с использованием передовых технологий.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="about" id="about">
+            <div class="section-header fade-in">
+                <div class="section-label" data-lang-ru="О клинике" data-lang-en="About the Clinic" data-lang-tj="Дар бораи клиника">О клинике</div>
+                <h2 class="section-title" data-lang-ru="Почему выбирают нас" data-lang-en="Why Choose Us" data-lang-tj="Чаро моро интихоб мекунанд">Почему выбирают нас</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="about-content">
+                <div class="about-image fade-in">
+                    <img src="https://images.unsplash.com/photo-1587351021759-3e566b2af1cc?w=800" alt="Клиника САНОМЕД">
+                </div>
+                <div class="about-text fade-in">
+                    <h3 data-lang-ru="Сеть клиник САНОМЕД" data-lang-en="SANOMED Clinic Network" data-lang-tj="Шабакаи клиникаҳои САНОМЕД">Сеть клиник САНОМЕД</h3>
+                    <p data-lang-ru="Мы — современная сеть медицинских клиник, предоставляющая высококачественные услуги диагностики и лечения. Наши клиники расположены в городах Турсунзаде и Душанбе." data-lang-en="We are a modern network of medical clinics providing high-quality diagnostic and treatment services. Our clinics are located in the cities of Tursunzade and Dushanbe." data-lang-tj="Мо шабакаи муосири клиникаҳои тиббӣ ҳастем, ки хизматрасониҳои баландсифати ташхис ва табобатро пешниҳод мекунем. Клиникаҳои мо дар шаҳрҳои Турсунзода ва Душанбе ҷойгиранд.">Мы — современная сеть медицинских клиник, предоставляющая высококачественные услуги диагностики и лечения. Наши клиники расположены в городах Турсунзаде и Душанбе.</p>
+                    <p data-lang-ru="Высококвалифицированные врачи, современное оборудование и индивидуальный подход к каждому пациенту — наши главные преимущества." data-lang-en="Highly qualified doctors, modern equipment and an individual approach to each patient are our main advantages." data-lang-tj="Табибони баландихтисос, таҷҳизоти муосир ва муносибати инфиродӣ ба ҳар бемор — бартариҳои асосии мо.">Высококвалифицированные врачи, современное оборудование и индивидуальный подход к каждому пациенту — наши главные преимущества.</p>
+                    
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">🏆</div>
+                            <div class="feature-text" data-lang-ru="Высококвалифицированные врачи" data-lang-en="Highly Qualified Doctors" data-lang-tj="Табибони баландихтисос">Высококвалифицированные врачи</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🔬</div>
+                            <div class="feature-text" data-lang-ru="Современные технологии" data-lang-en="Modern Technologies" data-lang-tj="Технологияҳои муосир">Современные технологии</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">💯</div>
+                            <div class="feature-text" data-lang-ru="Индивидуальный подход" data-lang-en="Individual Approach" data-lang-tj="Муносибати инфиродӣ">Индивидуальный подход</div>
+                        </div>
+                    </div>
+
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">134+</div>
+                            <div class="stat-label" data-lang-ru="Публикаций" data-lang-en="Publications" data-lang-tj="Нашрияҳо">Публикаций</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">5688</div>
+                            <div class="stat-label" data-lang-ru="Пациентов" data-lang-en="Patients" data-lang-tj="Беморон">Пациентов</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">2</div>
+                            <div class="stat-label" data-lang-ru="Города" data-lang-en="Cities" data-lang-tj="Шаҳрҳо">Города</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REVIEWS -->
+        <section class="reviews" id="reviews">
+            <div class="section-header fade-in">
+                <div class="section-label" style="color: var(--white);" data-lang-ru="Отзывы клиентов" data-lang-en="Client Reviews" data-lang-tj="Баррасиҳои муштариён">Отзывы клиентов</div>
+                <h2 class="section-title" data-lang-ru="Что говорят наши пациенты" data-lang-en="What Our Patients Say" data-lang-tj="Беморони мо чӣ мегӯянд">Что говорят наши пациенты</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card fade-in">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text" data-lang-ru="«Превосходная клиника! Врачи настоящие профессионалы. Оборудование современное, персонал внимательный. Рекомендую всем!»" data-lang-en="&quot;Excellent clinic! The doctors are true professionals. Modern equipment, attentive staff. I recommend to everyone!&quot;" data-lang-tj="«Клиникаи аъло! Табибон воқеан касбӣ. Таҷҳизоти муосир, кормандони диққатнок. Ба ҳама тавсия медиҳам!»">«Превосходная клиника! Врачи настоящие профессионалы. Оборудование современное, персонал внимательный. Рекомендую всем!»</p>
+                    <div class="review-author">
+                        <div class="review-avatar">Ф</div>
+                        <div>
+                            <div class="review-name" data-lang-ru="Фирдавс М." data-lang-en="Firdavs M." data-lang-tj="Фирдавс М.">Фирдавс М.</div>
+                            <div class="review-date" data-lang-ru="Январь 2026" data-lang-en="January 2026" data-lang-tj="Январ 2026">Январь 2026</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text" data-lang-ru="«Делал УЗИ в клинике САНОМЕД. Быстро, качественно, результат сразу. Врачи всё подробно объяснили. Спасибо!»" data-lang-en="&quot;I had an ultrasound at SANOMED clinic. Fast, high quality, immediate results. The doctors explained everything in detail. Thank you!&quot;" data-lang-tj="«Дар клиникаи САНОМЕД УЗИ кардам. Тез, сифатнок, натиҷа фавран. Табибон ҳама чизро муфассал шарҳ доданд. Ташаккур!»">«Делал УЗИ в клинике САНОМЕД. Быстро, качественно, результат сразу. Врачи всё подробно объяснили. Спасибо!»</p>
+                    <div class="review-author">
+                        <div class="review-avatar">А</div>
+                        <div>
+                            <div class="review-name" data-lang-ru="Алишер К." data-lang-en="Alisher K." data-lang-tj="Алишер К.">Алишер К.</div>
+                            <div class="review-date" data-lang-ru="Декабрь 2025" data-lang-en="December 2025" data-lang-tj="Декабр 2025">Декабрь 2025</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text" data-lang-ru="«Обратился по проблеме урологии. Диагностика точная, лечение эффективное. Через месяц полностью восстановился. Благодарен врачам!»" data-lang-en="&quot;I contacted for a urology problem. Accurate diagnosis, effective treatment. Fully recovered in a month. Grateful to the doctors!&quot;" data-lang-tj="«Барои мушкили урология муроҷиат кардам. Ташхиси дақиқ, табобати самаранок. Дар як моҳ пурра барқарор шудам. Ба табибон миннатдорам!»">«Обратился по проблеме урологии. Диагностика точная, лечение эффективное. Через месяц полностью восстановился. Благодарен врачам!»</p>
+                    <div class="review-author">
+                        <div class="review-avatar">Р</div>
+                        <div>
+                            <div class="review-name" data-lang-ru="Рустам Н." data-lang-en="Rustam N." data-lang-tj="Рустам Н.">Рустам Н.</div>
+                            <div class="review-date" data-lang-ru="Октябрь 2025" data-lang-en="October 2025" data-lang-tj="Октябр 2025">Октябрь 2025</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOOKING -->
+        <section class="booking" id="booking">
+            <div class="section-header fade-in">
+                <div class="section-label" data-lang-ru="Запись" data-lang-en="Booking" data-lang-tj="Сабти ном">Запись</div>
+                <h2 class="section-title" data-lang-ru="Забронировать приём" data-lang-en="Book an Appointment" data-lang-tj="Сабти қабул">Забронировать приём</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="booking-container fade-in">
+                <div class="booking-services">
+                    <div class="booking-service-btn" data-service="Микрохирургия">
+                        <div class="svc-icon"></div>
+                        <div class="svc-name" data-lang-ru="Микрохирургия" data-lang-en="Microsurgery" data-lang-tj="Микроҷарроҳӣ">Микрохирургия</div>
+                    </div>
+                    <div class="booking-service-btn" data-service="Урология">
+                        <div class="svc-icon">🩺</div>
+                        <div class="svc-name" data-lang-ru="Урология" data-lang-en="Urology" data-lang-tj="Урология">Урология</div>
+                    </div>
+                    <div class="booking-service-btn" data-service="Эндокринология">
+                        <div class="svc-icon">⚕️</div>
+                        <div class="svc-name" data-lang-ru="Эндокринология" data-lang-en="Endocrinology" data-lang-tj="Эндокринология">Эндокринология</div>
+                    </div>
+                    <div class="booking-service-btn" data-service="УЗИ Диагностика">
+                        <div class="svc-icon"></div>
+                        <div class="svc-name" data-lang-ru="УЗИ Диагностика" data-lang-en="Ultrasound" data-lang-tj="Ташхиси УЗИ">УЗИ Диагностика</div>
+                    </div>
+                    <div class="booking-service-btn" data-service="Терапия">
+                        <div class="svc-icon">🏥</div>
+                        <div class="svc-name" data-lang-ru="Терапия" data-lang-en="Therapy" data-lang-tj="Терапия">Терапия</div>
+                    </div>
+                    <div class="booking-service-btn" data-service="Консультация">
+                        <div class="svc-icon">👨‍⚕️</div>
+                        <div class="svc-name" data-lang-ru="Консультация" data-lang-en="Consultation" data-lang-tj="Маслиҳат">Консультация</div>
+                    </div>
+                </div>
+                <form class="booking-form" id="bookingForm">
+                    <div class="form-group">
+                        <label data-lang-ru="Имя" data-lang-en="Name" data-lang-tj="Ном">Имя</label>
+                        <input type="text" id="formName" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-lang-ru="Номер телефона" data-lang-en="Phone Number" data-lang-tj="Рақами телефон">Номер телефона</label>
+                        <input type="tel" id="formPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-lang-ru="Услуга" data-lang-en="Service" data-lang-tj="Хизматрасонӣ">Услуга</label>
+                        <select id="formService" required>
+                            <option value="" data-lang-ru="Выберите услугу" data-lang-en="Select a service" data-lang-tj="Хизматрасониро интихоб кунед">Выберите услугу</option>
+                            <option value="Микрохирургия">Микрохирургия</option>
+                            <option value="Урология">Урология</option>
+                            <option value="Эндокринология">Эндокринология</option>
+                            <option value="УЗИ Диагностика">УЗИ Диагностика</option>
+                            <option value="Терапия">Терапия</option>
+                            <option value="Консультация" data-lang-ru="Консультация" data-lang-en="Consultation" data-lang-tj="Маслиҳат">Консультация</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-lang-ru="Желаемая дата" data-lang-en="Preferred Date" data-lang-tj="Санаи дилхоҳ">Желаемая дата</label>
+                        <input type="date" id="formDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-lang-ru="Пожелания (необязательно)" data-lang-en="Wishes (optional)" data-lang-tj="Хоҳишҳо (ихтиёрӣ)">Пожелания (необязательно)</label>
+                        <textarea id="formWishes"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn" data-lang-ru="Отправить заявку" data-lang-en="Submit Request" data-lang-tj="Фиристодани дархост">Отправить заявку</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- CONTACTS -->
+        <section class="contacts" id="contacts">
+            <div class="section-header fade-in">
+                <div class="section-label" data-lang-ru="Связаться с нами" data-lang-en="Contact Us" data-lang-tj="Бо мо тамос гиред">Связаться с нами</div>
+                <h2 class="section-title" data-lang-ru="Контакты" data-lang-en="Contacts" data-lang-tj="Тамос">Контакты</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="contacts-grid">
+                <div class="contact-card fade-in">
+                    <div class="contact-icon">📍</div>
+                    <h4 data-lang-ru="Адрес" data-lang-en="Address" data-lang-tj="Суроға">Адрес</h4>
+                    <p data-lang-ru="г. Турсунзаде<br>г. Душанбе" data-lang-en="Tursunzade city<br>Dushanbe city" data-lang-tj="ш. Турсунзода<br>ш. Душанбе">г. Турсунзаде<br>г. Душанбе</p>
+                </div>
+                <div class="contact-card fade-in">
+                    <div class="contact-icon"></div>
+                    <h4 data-lang-ru="Телефон" data-lang-en="Phone" data-lang-tj="Телефон">Телефон</h4>
+                    <p><a href="tel:+992900000000">+992 (90) 000-00-00</a></p>
+                </div>
+                <div class="contact-card fade-in">
+                    <div class="contact-icon">💬</div>
+                    <h4>WhatsApp</h4>
+                    <p><a href="https://wa.me/992900000000" target="_blank" data-lang-ru="Написать в WhatsApp" data-lang-en="Write on WhatsApp" data-lang-tj="Навиштан дар WhatsApp">Написать в WhatsApp</a></p>
+                </div>
+                <div class="contact-card fade-in">
+                    <div class="contact-icon">✈️</div>
+                    <h4>Telegram</h4>
+                    <p><a href="https://t.me/sanomedclinics" target="_blank" data-lang-ru="Написать в Telegram" data-lang-en="Write on Telegram" data-lang-tj="Навиштан дар Telegram">Написать в Telegram</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-brand">
+                <div class="footer-brand-icon">A</div>
+                <div class="footer-brand-text">
+                    Website developed by <a href="https://t.me/tilloew1" target="_blank">Anushervon</a>
+                </div>
+            </div>
+            <div class="footer-copy">© 2026 САНОМЕД. All rights reserved.</div>
+        </footer>
+
+        <!-- FLOATING BUTTONS -->
+        <div class="floating-buttons">
+            <a href="https://wa.me/992900000000" target="_blank" class="float-btn whatsapp" title="WhatsApp">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+            <a href="https://t.me/sanomedclinics" target="_blank" class="float-btn telegram" title="Telegram">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            </a>
+        </div>
+
+        <!-- SUCCESS MODAL -->
+        <div class="success-modal" id="successModal">
+            <div class="success-content">
+                <div class="success-icon">✓</div>
+                <h3 data-lang-ru="Спасибо!" data-lang-en="Thank You!" data-lang-tj="Ташаккур!">Спасибо!</h3>
+                <p data-lang-ru="Ваша заявка успешно отправлена. Мы свяжемся с вами в ближайшее время." data-lang-en="Your request has been successfully submitted. We will contact you shortly." data-lang-tj="Дархости шумо бомуваффақият фиристода шуд. Мо дар наздиктарин вақт бо шумо тамос мегирем.">Ваша заявка успешно отправлена. Мы свяжемся с вами в ближайшее время.</p>
+                <button class="success-close" id="successClose" data-lang-ru="Закрыть" data-lang-en="Close" data-lang-tj="Пӯшидан">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== INTRO ANIMATION ==========
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 40; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle ' + (Math.random() > 0.5 ? 'blue' : 'red');
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            particle.style.animationDuration = (4 + Math.random() * 3) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        setTimeout(() => {
+            const intro = document.getElementById('intro-overlay');
+            intro.style.transition = 'opacity 1s ease, visibility 1s ease';
+            intro.style.opacity = '0';
+            intro.style.visibility = 'hidden';
+            
+            setTimeout(() => {
+                intro.style.display = 'none';
+                document.getElementById('main-site').classList.add('visible');
+            }, 1000);
+        }, 4500);
+
+        // ========== BURGER MENU ==========
+        const burgerMenu = document.getElementById('burgerMenu');
+        const sideMenu = document.getElementById('sideMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+
+        burgerMenu.addEventListener('click', () => {
+            burgerMenu.classList.toggle('active');
+            sideMenu.classList.toggle('open');
+            menuOverlay.classList.toggle('open');
+        });
+
+        menuOverlay.addEventListener('click', () => {
+            burgerMenu.classList.remove('active');
+            sideMenu.classList.remove('open');
+            menuOverlay.classList.remove('open');
+        });
+
+        document.querySelectorAll('.menu-items a').forEach(link => {
+            link.addEventListener('click', () => {
+                burgerMenu.classList.remove('active');
+                sideMenu.classList.remove('open');
+                menuOverlay.classList.remove('open');
+            });
+        });
+
+        // ========== NAV SCROLL ==========
+        window.addEventListener('scroll', () => {
+            const navHeader = document.getElementById('navHeader');
+            if (window.scrollY > 100) {
+                navHeader.classList.add('scrolled');
+            } else {
+                navHeader.classList.remove('scrolled');
+            }
+        });
+
+        // ========== LANGUAGE SWITCHER ==========
+        let currentLang = 'ru';
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentLang = btn.dataset.lang;
+                switchLanguage(currentLang);
+            });
+        });
+
+        function switchLanguage(lang) {
+            document.querySelectorAll('[data-lang-ru][data-lang-en][data-lang-tj]').forEach(el => {
+                const text = el.getAttribute('data-lang-' + lang);
+                if (text) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                        el.placeholder = text;
+                    } else {
+                        el.textContent = text;
+                    }
+                }
+            });
+            document.documentElement.lang = lang;
+        }
+
+        // ========== BOOKING SERVICE SELECTION ==========
+        document.querySelectorAll('.booking-service-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.booking-service-btn').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                document.getElementById('formService').value = btn.dataset.service;
+            });
+        });
+
+        // ========== BOOKING FORM ==========
+        document.getElementById('bookingForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('successModal').classList.add('show');
+            e.target.reset();
+            document.querySelectorAll('.booking-service-btn').forEach(b => b.classList.remove('selected'));
+        });
+
+        document.getElementById('successClose').addEventListener('click', () => {
+            document.getElementById('successModal').classList.remove('show');
+        });
+
+        document.getElementById('successModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('successModal')) {
+                document.getElementById('successModal').classList.remove('show');
+            }
+        });
+
+        // ========== SCROLL ANIMATIONS ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ========== SMOOTH SCROLL ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
